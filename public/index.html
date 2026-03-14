@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Email Agent</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <h1>Email Agent</h1>
+      <p class="subtext">The agent reads the email, decides an action, and writes a reply — step by step.</p>
+
+      <p id="configStatus" class="config-status">Checking...</p>
+
+      <form id="workflowForm" class="box">
+        <label>
+          Sender
+          <input id="sender" name="sender" type="email" placeholder="employee@company.com" />
+        </label>
+        <label>
+          Subject
+          <input id="subject" name="subject" type="text" required />
+        </label>
+        <label>
+          Email Body
+          <textarea id="body" name="body" rows="8" required></textarea>
+        </label>
+        <button id="submitButton" type="submit">Run Agent</button>
+      </form>
+
+      <div id="messageBar" class="message hidden"></div>
+
+      <section id="stepsPanel" class="box hidden">
+        <h2>Agent Steps</h2>
+        <div id="step1" class="step" data-status="waiting">
+          <span class="step-num">1</span>
+          <span class="step-label">Reading email...</span>
+        </div>
+        <div id="step2" class="step" data-status="waiting">
+          <span class="step-num">2</span>
+          <span class="step-label">Deciding action...</span>
+        </div>
+        <div id="step3" class="step" data-status="waiting">
+          <span class="step-num">3</span>
+          <span class="step-label">Writing reply...</span>
+        </div>
+      </section>
+
+      <section id="resultPanel" class="box hidden">
+        <h2>Result</h2>
+        <p><strong>Summary:</strong></p>
+        <pre id="summaryOutput"></pre>
+        <p><strong>Reason for action:</strong> <span id="reasonOutput"></span></p>
+        <p><strong>Reply:</strong></p>
+        <pre id="replyOutput"></pre>
+      </section>
+    </main>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>

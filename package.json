@@ -1,0 +1,19 @@
+{
+  "name": "ai-email-automation-workflow",
+  "version": "1.0.0",
+  "description": "Internal email automation workflow demo powered by OpenRouter.",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18.17.0"
+  },
+  "dependencies": {
+    "better-sqlite3": "^12.8.0",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2"
+  }
+}
